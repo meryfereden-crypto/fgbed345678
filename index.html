@@ -1,0 +1,1443 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Grade 5 English — Unit 1: Holidays Grammar Quiz</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Noto+Sans+Ethiopic:wght@400;600;700&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            50: '#f0fdf4',
+                            100: '#dcfce7',
+                            500: '#16a34a',
+                            600: '#15803d',
+                            700: '#15803d',
+                            800: '#166534',
+                            900: '#14532d',
+                        },
+                        accent: {
+                            50: '#eff6ff',
+                            500: '#3b82f6',
+                            600: '#2563eb',
+                            700: '#1d4ed8',
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['"Plus Jakarta Sans"', '"Noto Sans Ethiopic"', 'sans-serif'],
+                        ethiopic: ['"Noto Sans Ethiopic"', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: #f1f5f9;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 4px;
+        }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 font-sans min-h-screen flex flex-col justify-between selection:bg-brand-500 selection:text-white">
+
+    <!-- Top Navigation Bar -->
+    <header class="sticky top-0 z-40 bg-white/90 backdrop-blur-md border-b border-slate-200 shadow-sm">
+        <div class="max-w-6xl mx-auto px-4 py-3 flex items-center justify-between">
+            <div class="flex items-center space-x-3">
+                <div class="bg-gradient-to-tr from-brand-600 to-teal-500 text-white w-10 h-10 rounded-xl flex items-center justify-center font-bold text-lg shadow-md shadow-brand-500/20">
+                    G5
+                </div>
+                <div>
+                    <h1 class="text-base sm:text-lg font-bold text-slate-900 leading-tight">Grade 5 English</h1>
+                    <p class="text-xs text-slate-500 font-medium">Unit 1: Holidays Grammar Assessment</p>
+                </div>
+            </div>
+
+            <!-- Narrator Controls & Sound Toggle -->
+            <div class="flex items-center space-x-2 sm:space-x-3">
+                <button id="ttsToggleBtn" onclick="toggleAudioNarrator()" title="Toggle Voice Narrator" class="flex items-center space-x-2 bg-slate-100 hover:bg-slate-200 text-slate-700 px-3 py-1.5 rounded-lg text-xs font-semibold transition-all border border-slate-200">
+                    <i id="ttsIcon" class="fa-solid fa-volume-high text-brand-600"></i>
+                    <span id="ttsBtnText" class="hidden sm:inline">Narrator On</span>
+                </button>
+                <div class="hidden md:flex items-center bg-purple-50 border border-purple-200 text-purple-700 px-2.5 py-1 rounded-lg text-xs font-medium">
+                    <i class="fa-solid fa-[#16a34a] fa-user-astronaut mr-1.5 text-purple-600"></i>
+                    <span id="narratorStatus">UK Female Voice Active</span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="flex-grow max-w-6xl w-full mx-auto px-4 py-6">
+
+        <!-- STEP 1: Registration View -->
+        <section id="registrationView" class="max-w-2xl mx-auto mt-4 sm:mt-8">
+            <div class="bg-white rounded-3xl shadow-xl border border-slate-100 p-6 sm:p-10 relative overflow-hidden">
+                <div class="absolute top-0 right-0 -mt-10 -mr-10 w-40 h-40 bg-brand-100 rounded-full blur-2xl opacity-60 pointer-events-none"></div>
+                
+                <div class="text-center mb-8">
+                    <span class="inline-block px-3.5 py-1.5 bg-brand-50 text-brand-700 text-xs font-bold rounded-full mb-3 tracking-wide uppercase border border-brand-200">
+                        Interactive Assessment
+                    </span>
+                    <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">Student Registration</h2>
+                    <p class="text-sm text-slate-600 mt-2 max-w-md mx-auto">Please enter your details to start the 60-question Grade 5 English Unit 1 Grammar Assessment.</p>
+                </div>
+
+                <form id="startForm" onsubmit="handleStartQuiz(event)" class="space-y-5">
+                    <div>
+                        <label for="studentName" class="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-2">
+                            Full Name <span class="text-red-500">*</span>
+                        </label>
+                        <div class="relative">
+                            <span class="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-slate-400">
+                                <i class="fa-solid fa-user"></i>
+                            </span>
+                            <input type="text" id="studentName" required placeholder="e.g. Abebe Bikila" class="w-full pl-10 pr-4 py-3 bg-slate-50 border border-slate-200 rounded-xl focus:ring-2 focus:ring-brand-500 focus:bg-white focus:outline-none transition-all text-slate-800 text-sm font-medium">
+                        </div>
+                    </div>
+
+                    <div>
+                        <label for="studentId" class="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-2">
+                            Student ID / Roll Number <span class="text-red-500">*</span>
+                        </label>
+                        <div class="relative">
+                            <span class="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-slate-400">
+                                <i class="fa-solid fa-id-card"></i>
+                            </span>
+                            <input type="text" id="studentId" required placeholder="e.g. STU-2026-042" class="w-full pl-10 pr-4 py-3 bg-slate-50 border border-slate-200 rounded-xl focus:ring-2 focus:ring-brand-500 focus:bg-white focus:outline-none transition-all text-slate-800 text-sm font-medium">
+                        </div>
+                    </div>
+
+                    <!-- Test Info Card -->
+                    <div class="bg-slate-50 rounded-2xl p-4 border border-slate-200/80 text-xs text-slate-600 space-y-2">
+                        <div class="font-bold text-slate-800 text-sm mb-1 flex items-center">
+                            <i class="fa-solid fa-circle-info text-brand-600 mr-2"></i> Quiz Highlights
+                        </div>
+                        <div class="grid grid-cols-2 gap-2">
+                            <div class="flex items-center"><i class="fa-solid fa-check text-green-500 mr-2"></i> 60 Multiple-Choice Questions</div>
+                            <div class="flex items-center"><i class="fa-solid fa-check text-green-500 mr-2"></i> Instant Error Highlighting</div>
+                            <div class="flex items-center"><i class="fa-solid fa-check text-green-500 mr-2"></i> Amharic & English Explanations</div>
+                            <div class="flex items-center"><i class="fa-solid fa-check text-green-500 mr-2"></i> British Female Speech Narrator</div>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="w-full bg-gradient-to-r from-brand-600 to-teal-600 hover:from-brand-700 hover:to-teal-700 text-white font-bold py-3.5 px-6 rounded-xl shadow-lg shadow-brand-500/25 transition-all transform active:scale-95 flex items-center justify-center space-x-2 text-base">
+                        <span>Begin Assessment</span>
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </button>
+                </form>
+            </div>
+        </section>
+
+        <!-- STEP 2: Active Quiz View -->
+        <section id="quizView" class="hidden space-y-5 max-w-4xl mx-auto">
+            
+            <!-- Progress & Top Control Card -->
+            <div class="bg-white rounded-2xl p-4 sm:p-5 border border-slate-200 shadow-sm">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-3">
+                    <div>
+                        <span id="questionTopicTag" class="text-xs font-bold text-brand-700 bg-brand-50 border border-brand-200 px-2.5 py-1 rounded-md uppercase tracking-wider">
+                            Category
+                        </span>
+                        <span id="studentDisplayTag" class="ml-2 text-xs font-semibold text-slate-500"></span>
+                    </div>
+
+                    <div class="flex items-center space-x-2 self-end sm:self-auto">
+                        <button onclick="toggleGridModal()" class="text-xs font-bold bg-slate-100 hover:bg-slate-200 text-slate-700 px-3 py-1.5 rounded-lg border border-slate-200 flex items-center space-x-1">
+                            <i class="fa-solid fa-table-cells"></i>
+                            <span>All Questions (60)</span>
+                        </button>
+                        <button onclick="readCurrentQuestionTTS()" class="text-xs font-bold bg-purple-50 hover:bg-purple-100 text-purple-700 px-3 py-1.5 rounded-lg border border-purple-200 flex items-center space-x-1">
+                            <i class="fa-solid fa-volume-high"></i>
+                            <span>Listen (British Voice)</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Progress Bar -->
+                <div class="space-y-1.5">
+                    <div class="flex justify-between text-xs font-bold text-slate-600">
+                        <span id="questionProgressText">Question 1 of 60</span>
+                        <span id="completionPercentageText">0% Completed</span>
+                    </div>
+                    <div class="w-full bg-slate-100 h-2.5 rounded-full overflow-hidden">
+                        <div id="progressBar" class="bg-gradient-to-r from-brand-500 to-teal-500 h-full w-0 transition-all duration-300"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Question Card -->
+            <div class="bg-white rounded-3xl p-6 sm:p-8 border border-slate-200 shadow-md space-y-6 relative">
+                
+                <div class="flex items-start justify-between gap-4">
+                    <div class="flex items-start space-x-3">
+                        <span id="questionNumberBadge" class="bg-slate-900 text-white font-extrabold text-sm px-3 py-1 rounded-xl shadow-sm mt-0.5">
+                            #1
+                        </span>
+                        <h3 id="questionText" class="text-lg sm:text-xl font-bold text-slate-900 leading-snug">
+                            Question text goes here...
+                        </h3>
+                    </div>
+                    <button id="flagBtn" onclick="toggleFlagCurrentQuestion()" title="Bookmark Question" class="text-slate-300 hover:text-amber-500 text-xl transition-colors">
+                        <i class="fa-solid fa-bookmark"></i>
+                    </button>
+                </div>
+
+                <!-- Multiple Choice Options -->
+                <div id="optionsContainer" class="grid grid-cols-1 gap-3">
+                    <!-- Dynamic Options -->
+                </div>
+
+                <!-- Instant Detailed Explanation Box -->
+                <div id="explanationContainer" class="hidden bg-slate-50 border border-slate-200 rounded-2xl p-5 space-y-4 transition-all">
+                    <div class="flex items-center space-x-2 font-bold text-slate-800 text-sm border-b border-slate-200 pb-2">
+                        <i class="fa-solid fa-lightbulb text-amber-500 text-base"></i>
+                        <span>Detailed Educational Explanation</span>
+                    </div>
+                    
+                    <div class="space-y-3 text-xs sm:text-sm">
+                        <!-- English Explanation -->
+                        <div class="bg-white p-3.5 rounded-xl border border-slate-200/80 shadow-xs">
+                            <span class="font-bold text-brand-700 flex items-center mb-1">
+                                <span class="mr-1.5">🇬🇧</span> English Explanation
+                            </span>
+                            <p id="explanationEnText" class="text-slate-700 leading-relaxed font-medium"></p>
+                        </div>
+
+                        <!-- Amharic Explanation -->
+                        <div class="bg-emerald-50/60 p-3.5 rounded-xl border border-emerald-200/60 shadow-xs">
+                            <span class="font-bold text-emerald-800 flex items-center mb-1 font-ethiopic">
+                                <span class="mr-1.5">🇪🇹</span> አማርኛ ማብራሪያ (Amharic Explanation)
+                            </span>
+                            <p id="explanationAmText" class="text-slate-800 leading-relaxed font-ethiopic font-medium"></p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Bottom Navigation Buttons -->
+                <div class="flex flex-wrap items-center justify-between gap-3 pt-4 border-t border-slate-100">
+                    <button id="prevBtn" onclick="navigateQuestion(-1)" class="px-4 py-2.5 bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xs sm:text-sm rounded-xl transition-all disabled:opacity-40 disabled:cursor-not-allowed flex items-center space-x-1.5">
+                        <i class="fa-solid fa-chevron-left"></i>
+                        <span>Back</span>
+                    </button>
+
+                    <div class="flex items-center space-x-2">
+                        <button id="skipBtn" onclick="navigateQuestion(1)" class="px-4 py-2.5 bg-amber-50 hover:bg-amber-100 text-amber-700 font-bold text-xs sm:text-sm rounded-xl border border-amber-200 transition-all flex items-center space-x-1.5">
+                            <span>Skip / Jump Next</span>
+                            <i class="fa-solid fa-forward"></i>
+                        </button>
+                    </div>
+
+                    <button id="nextBtn" onclick="navigateQuestion(1)" class="px-5 py-2.5 bg-brand-600 hover:bg-brand-700 text-white font-bold text-xs sm:text-sm rounded-xl shadow-md shadow-brand-600/20 transition-all flex items-center space-x-1.5">
+                        <span>Next Question</span>
+                        <i class="fa-solid fa-chevron-right"></i>
+                    </button>
+
+                    <button id="submitQuizBtn" onclick="confirmSubmitQuiz()" class="hidden px-5 py-2.5 bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs sm:text-sm rounded-xl shadow-md shadow-emerald-600/20 transition-all flex items-center space-x-1.5">
+                        <i class="fa-solid fa-paper-plane"></i>
+                        <span>Submit Final Quiz</span>
+                    </button>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- STEP 3: Teacher Notification & Results Dashboard View -->
+        <section id="resultsView" class="hidden space-y-6 max-w-5xl mx-auto">
+            
+            <!-- Overall Score Summary Header -->
+            <div class="bg-gradient-to-r from-slate-900 via-slate-800 to-brand-950 text-white rounded-3xl p-6 sm:p-10 shadow-xl relative overflow-hidden">
+                <div class="relative z-10 flex flex-col md:flex-row items-center justify-between gap-6">
+                    <div class="space-y-2 text-center md:text-left">
+                        <span class="px-3 py-1 bg-brand-500/20 text-brand-300 border border-brand-500/30 text-xs font-bold rounded-full uppercase tracking-wider">
+                            Official Result Summary
+                        </span>
+                        <h2 id="resultStudentName" class="text-2xl sm:text-3xl font-extrabold text-white">Student Name</h2>
+                        <p id="resultStudentId" class="text-slate-300 text-xs sm:text-sm font-medium">ID: STU-0000</p>
+                    </div>
+
+                    <div class="flex items-center space-x-4 bg-white/10 backdrop-blur-md p-4 sm:p-6 rounded-2xl border border-white/10">
+                        <div class="text-center">
+                            <div id="finalScoreText" class="text-3xl sm:text-4xl font-extrabold text-brand-400">0 / 60</div>
+                            <div class="text-xs text-slate-300 font-medium">Total Score</div>
+                        </div>
+                        <div class="h-10 w-px bg-white/20"></div>
+                        <div class="text-center">
+                            <div id="finalPercentageText" class="text-3xl sm:text-4xl font-extrabold text-teal-300">0%</div>
+                            <div class="text-xs text-slate-300 font-medium">Accuracy</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Email Notification Action Banner -->
+            <div class="bg-white rounded-2xl p-5 border border-brand-200 shadow-md flex flex-col sm:flex-row items-center justify-between gap-4">
+                <div class="flex items-center space-x-3 text-center sm:text-left">
+                    <div class="w-12 h-12 bg-brand-100 text-brand-700 rounded-2xl flex items-center justify-center font-bold text-xl flex-shrink-0">
+                        <i class="fa-solid fa-envelope-circle-check"></i>
+                    </div>
+                    <div>
+                        <h4 class="font-bold text-slate-900 text-sm">Send Results to Teacher</h4>
+                        <p class="text-xs text-slate-500">Target Email: <span class="font-semibold text-brand-700">mesayferedegn2@gmail.com</span></p>
+                    </div>
+                </div>
+                <div class="flex items-center space-x-2 w-full sm:w-auto">
+                    <button onclick="sendScoreEmail()" class="flex-1 sm:flex-initial px-5 py-2.5 bg-brand-600 hover:bg-brand-700 text-white text-xs font-bold rounded-xl shadow-md transition-all flex items-center justify-center space-x-2">
+                        <i class="fa-solid fa-paper-plane"></i>
+                        <span>Send Email Score</span>
+                    </button>
+                    <button onclick="copyResultsToClipboard()" class="px-4 py-2.5 bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold rounded-xl border border-slate-200 transition-all flex items-center justify-center" title="Copy summary text">
+                        <i class="fa-solid fa-copy"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Topic breakdown Cards -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-xs space-y-2">
+                    <span class="text-xs font-bold text-slate-500 uppercase">Topic 1</span>
+                    <h5 class="font-bold text-slate-800 text-sm">Contracted Forms (Q1–12)</h5>
+                    <div id="topic1Score" class="text-lg font-extrabold text-brand-600">0/12 Correct</div>
+                </div>
+                <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-xs space-y-2">
+                    <span class="text-xs font-bold text-slate-500 uppercase">Topic 2</span>
+                    <h5 class="font-bold text-slate-800 text-sm">Simple Present Tense (Q13–36)</h5>
+                    <div id="topic2Score" class="text-lg font-extrabold text-brand-600">0/24 Correct</div>
+                </div>
+                <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-xs space-y-2">
+                    <span class="text-xs font-bold text-slate-500 uppercase">Topic 3</span>
+                    <h5 class="font-bold text-slate-800 text-sm">Degrees of Comparison (Q37–60)</h5>
+                    <div id="topic3Score" class="text-lg font-extrabold text-brand-600">0/24 Correct</div>
+                </div>
+            </div>
+
+            <!-- Detailed Answers Review Section -->
+            <div class="bg-white rounded-3xl p-6 sm:p-8 border border-slate-200 shadow-md space-y-4">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-200 pb-4">
+                    <h3 class="text-lg font-bold text-slate-900 flex items-center">
+                        <i class="fa-solid fa-list-check text-brand-600 mr-2"></i> Comprehensive Answers Review (60 Items)
+                    </h3>
+                    <div class="flex items-center space-x-1 bg-slate-100 p-1 rounded-xl text-xs font-bold">
+                        <button onclick="filterReview('all')" class="review-filter-btn px-3 py-1 rounded-lg bg-white text-slate-800 shadow-xs" data-filter="all">All</button>
+                        <button onclick="filterReview('correct')" class="review-filter-btn px-3 py-1 rounded-lg text-slate-600 hover:text-slate-900" data-filter="correct">Correct</button>
+                        <button onclick="filterReview('incorrect')" class="review-filter-btn px-3 py-1 rounded-lg text-slate-600 hover:text-slate-900" data-filter="incorrect">Incorrect</button>
+                    </div>
+                </div>
+
+                <div id="reviewListContainer" class="space-y-4 max-h-[600px] overflow-y-auto custom-scrollbar pr-2">
+                    <!-- Dynamic Answer Review Cards -->
+                </div>
+            </div>
+
+            <div class="text-center pt-4">
+                <button onclick="restartQuiz()" class="px-6 py-3 bg-slate-800 hover:bg-slate-900 text-white font-bold text-sm rounded-xl shadow-md transition-all">
+                    <i class="fa-solid fa-rotate-right mr-2"></i> Retake Assessment
+                </button>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Modal for Question Grid Navigation -->
+    <div id="gridModal" class="hidden fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-xs flex items-center justify-center p-4">
+        <div class="bg-white rounded-3xl max-w-2xl w-full p-6 space-y-4 shadow-2xl border border-slate-100 max-h-[90vh] flex flex-col">
+            <div class="flex items-center justify-between border-b border-slate-200 pb-3">
+                <h3 class="font-bold text-slate-900 text-base flex items-center">
+                    <i class="fa-solid fa-grid-2 text-brand-600 mr-2"></i> Question Palette (1 to 60)
+                </h3>
+                <button onclick="toggleGridModal()" class="text-slate-400 hover:text-slate-600 text-lg">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+            
+            <div class="flex items-center space-x-4 text-xs font-medium text-slate-600">
+                <div class="flex items-center"><span class="w-3 h-3 bg-brand-500 rounded-full mr-1.5"></span> Answered</div>
+                <div class="flex items-center"><span class="w-3 h-3 bg-amber-400 rounded-full mr-1.5"></span> Flagged</div>
+                <div class="flex items-center"><span class="w-3 h-3 bg-slate-200 rounded-full mr-1.5"></span> Unanswered</div>
+            </div>
+
+            <div id="questionGridButtons" class="grid grid-cols-6 sm:grid-cols-10 gap-2 overflow-y-auto custom-scrollbar p-1 flex-grow">
+                <!-- 60 Quick Jump Buttons -->
+            </div>
+
+            <div class="pt-2 border-t border-slate-200 flex justify-end">
+                <button onclick="toggleGridModal()" class="px-4 py-2 bg-slate-800 text-white text-xs font-bold rounded-xl">Close Palette</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notification Box -->
+    <div id="toastBox" class="fixed bottom-5 right-5 z-50 transform translate-y-20 opacity-0 transition-all duration-300 pointer-events-none">
+        <div id="toastContent" class="bg-slate-900 text-white px-4 py-3 rounded-2xl shadow-xl border border-slate-700 text-xs font-bold flex items-center space-x-2">
+            <i id="toastIcon" class="fa-solid fa-circle-check text-brand-400"></i>
+            <span id="toastMessage">Notification message</span>
+        </div>
+    </div>
+
+    <footer class="bg-white border-t border-slate-200 py-4 mt-8 text-center text-xs text-slate-500">
+        <div class="max-w-6xl mx-auto px-4 flex flex-col sm:flex-row items-center justify-between gap-2">
+            <div>Grade 5 English Grammar Assessment System &copy; 2026</div>
+            <div>Designed for Ethiopian Primary Curriculum | Teacher Contact: <span class="font-semibold text-slate-700">mesayferedegn2@gmail.com</span></div>
+        </div>
+    </footer>
+
+    <script>
+        // Complete database of 60 questions matching Grade 5 English Unit 1
+        const quizData = [
+            {
+                id: 1,
+                question: "What is the full form of the contracted word in: 'I'm 10 years old'?",
+                options: ["I am", "I was", "I standard", "I be"],
+                answer: 0,
+                category: "Contracted Forms",
+                explanationEn: "'I'm' is the standard short contraction for 'I am'.",
+                explanationAm: "'I'm' የሚለው አጭር ቃል የ 'I am' ውክሎ አጻጻፍ ነው።"
+            },
+            {
+                id: 2,
+                question: "Identify the correct sentence with a proper contracted form for 'What is your name?':",
+                options: ["Whats your name?", "What's your name?", "What is' your name?", "What'es your name?"],
+                answer: 1,
+                category: "Contracted Forms",
+                explanationEn: "The apostrophe replaces the missing letter 'i' in 'is', making it 'What's'.",
+                explanationAm: "አፖስትሮፊው (') ከ 'is' ላይ የቀረችውን 'i' ፊደል በመተካት 'What's' ያደርገዋል።"
+            },
+            {
+                id: 3,
+                question: "Which option correctly contracts the underlined words: 'They are from Gambella'?",
+                options: ["They'is", "They'es", "They're", "They'am"],
+                answer: 2,
+                category: "Contracted Forms",
+                explanationEn: "'They are' contracts to 'They're' by replacing 'a' with an apostrophe.",
+                explanationAm: "'They are' የሚለው ቃል 'a' ፊደል በአፖስትሮፊ ተተክታ 'They're' ይሆናል።"
+            },
+            {
+                id: 4,
+                question: "Choose the sentence that uses the correct contracted verb form:",
+                options: ["He'are from Worabe.", "She're live in Addis Ababa.", "We'is happy today.", "She's from Addis Ababa."],
+                answer: 3,
+                category: "Contracted Forms",
+                explanationEn: "'She's' correctly contracts 'She is' with the singular subject 'She'.",
+                explanationAm: "'She's' የሚለው ቃል 'She is' ለሚለው ነጠላ ባለቤት በትክክል የተጻፈ አጭር ቅርጽ ነው።"
+            },
+            {
+                id: 5,
+                question: "What is the standard full form of 'We're'?",
+                options: ["We are", "We were", "We have", "We be"],
+                answer: 0,
+                category: "Contracted Forms",
+                explanationEn: "'We're' stands for 'We are'.",
+                explanationAm: "'We're' የሚለው አጭር ቃል ሙሉ ቅርጹ 'We are' ነው።"
+            },
+            {
+                id: 6,
+                question: "Select the correctly contracted form for 'My name is Koketi':",
+                options: ["My names' Koketi.", "My name's Koketi.", "My name'es Koketi.", "My'name is Koketi."],
+                answer: 1,
+                category: "Contracted Forms",
+                explanationEn: "The apostrophe is placed before 's' attached to 'name' -> 'My name's Koketi.'",
+                explanationAm: "አፖስትሮፊው ከ 's' በፊት በመግባት 'My name's Koketi' ብሎ ይጽፋል።"
+            },
+            {
+                id: 7,
+                question: "Which of the following contractions is NOT grammatically correct in English?",
+                options: ["You're", "He's", "Amn't", "Doesn't"],
+                answer: 2,
+                category: "Contracted Forms",
+                explanationEn: "'Amn't' is not used in standard English. Instead, we use 'I'm not'.",
+                explanationAm: "'Amn't' በመደበኛ እንግሊዝኛ አይሰራም፤ በምትኩ 'I'm not' እንጠቀማለን።"
+            },
+            {
+                id: 8,
+                question: "Complete the dialogue: 'Where are you from?' — '_______ from Assosa.'",
+                options: ["He's", "She's", "They're", "I'm"],
+                answer: 3,
+                category: "Contracted Forms",
+                explanationEn: "When asked 'Where are you from?', the first-person response is 'I'm from...'",
+                explanationAm: "'Where are you from?' ተብሎ ሲጠየቅ መልሱ በ 'I'm from...' ይጀምራል።"
+            },
+            {
+                id: 9,
+                question: "In the sentence 'He's a grade 5 student', what does 'He's' stand for?",
+                options: ["He is", "He has", "He was", "He does"],
+                answer: 0,
+                category: "Contracted Forms",
+                explanationEn: "Before a noun phrase like 'a grade 5 student', 'He's' stands for 'He is'.",
+                explanationAm: "ከስም በፊት 'He's' የሚለው 'He is' (እሱ ነው) የሚለውን ያመለክታል።"
+            },
+            {
+                id: 10,
+                question: "Choose the sentence with the correct subject-verb contraction:",
+                options: ["You'is my best friend.", "You're my best friend.", "You'am my best friend.", "You'be my best friend."],
+                answer: 1,
+                category: "Contracted Forms",
+                explanationEn: "The pronoun 'You' always takes the verb 'are', contracting to 'You're'.",
+                explanationAm: "'You' ከሚለው ተውላጠ ስም ጋር 'are' ስለሚሄድ አጭር ቅርጹ 'You're' ይሆናል።"
+            },
+            {
+                id: 11,
+                question: "Convert to contraction: 'They are celebrating the New Year.'",
+                options: ["Their celebrating...", "They'is celebrating...", "They're celebrating...", "They'es celebrating..."],
+                answer: 2,
+                category: "Contracted Forms",
+                explanationEn: "'They are' becomes 'They're'. Note that 'Their' is a possessive pronoun.",
+                explanationAm: "'They are' ወደ 'They're' ይለወጣል። 'Their' የሚለው ባለቤትነትን የሚገልጽ ቃል ነው።"
+            },
+            {
+                id: 12,
+                question: "Which sentence correctly expresses a negative contraction with 'to be'?",
+                options: ["Ali and Hanna don't here.", "Ali and Hanna isn't here.", "Ali and Hanna am not here.", "Ali and Hanna aren't absent."],
+                answer: 3,
+                category: "Contracted Forms",
+                explanationEn: "Plural subject 'Ali and Hanna' takes 'aren't'.",
+                explanationAm: "'Ali and Hanna' ብዙ በመሆናቸው 'aren't' የሚለውን አሉታዊ ግስ ይወስዳሉ።"
+            },
+            {
+                id: 13,
+                question: "Doctor Gome ________ his job very much.",
+                options: ["loves", "love", "loving", "to love"],
+                answer: 0,
+                category: "Simple Present Tense",
+                explanationEn: "Third-person singular subject (Doctor Gome / He) takes verb with '-s': 'loves'.",
+                explanationAm: "ነጠላ ባለቤት (Doctor Gome) በምድብ 3 በ 'Simple Present Tense' መጨረሻው ላይ '-s' ይጨምራል (loves)።"
+            },
+            {
+                id: 14,
+                question: "Liban and I ________ at weekends to help our parents.",
+                options: ["works", "work", "working", "is work"],
+                answer: 1,
+                category: "Simple Present Tense",
+                explanationEn: "Plural subject 'Liban and I' (We) takes base verb form 'work'.",
+                explanationAm: "'Liban and I' (እኛ) ብዙ ባለቤት ስለሆነ የመሠረታዊ ግሱን መልክ 'work' ይወስዳል።"
+            },
+            {
+                id: 15,
+                question: "Hawi ________ business classes every evening after school.",
+                options: ["take", "taking", "takes", "taken"],
+                answer: 2,
+                category: "Simple Present Tense",
+                explanationEn: "Third-person singular 'Hawi' (She) requires 'takes'.",
+                explanationAm: "'Hawi' ነጠላ ባለቤት በመሆኗ ግሱ '-s' ጨምሮ 'takes' ይሆናል።"
+            },
+            {
+                id: 16,
+                question: "Banks and clinics ________ work at 8:00 a.m. every morning.",
+                options: ["starts", "starting", "is start", "start"],
+                answer: 3,
+                category: "Simple Present Tense",
+                explanationEn: "Plural noun subject 'Banks and clinics' takes base verb 'start'.",
+                explanationAm: "'Banks and clinics' (ባንኮችና ክሊኒኮች) ብዙ ስለሆኑ ግሱ 'start' ይሆናል።"
+            },
+            {
+                id: 17,
+                question: "Chala ________ ants and other insects in the garden.",
+                options: ["studies", "study", "studyed", "studying"],
+                answer: 0,
+                category: "Simple Present Tense",
+                explanationEn: "Verbs ending in consonant + 'y' change 'y' to 'ies' for 3rd person singular: 'studies'.",
+                explanationAm: "በ consonant + 'y' የሚያልቁ ግሶች ለነጠላ ባለቤት 'y' ተወግዶ 'ies' ይገባል (studies)።"
+            },
+            {
+                id: 18,
+                question: "The leap year ________ after every four years in Ethiopia.",
+                options: ["come", "comes", "coming", "to come"],
+                answer: 1,
+                category: "Simple Present Tense",
+                explanationEn: "Singular noun 'The leap year' (it) takes 'comes'.",
+                explanationAm: "'The leap year' ነጠላ ስም ስለሆነ 'comes' የሚለውን ግስ ይወስዳል።"
+            },
+            {
+                id: 19,
+                question: "Young girls ________ 'Abeba ayesh hoy' during Enkutatash.",
+                options: ["sings", "singing", "sing", "sangs"],
+                answer: 2,
+                category: "Simple Present Tense",
+                explanationEn: "Plural subject 'Young girls' takes base verb 'sing'.",
+                explanationAm: "'Young girls' (ወጣት ልጃገረዶች) ብዙ ባለቤት በመሆናቸው 'sing' ይወስዳሉ።"
+            },
+            {
+                id: 20,
+                question: "The eldest of the villagers ________ for the wellbeing of the community.",
+                options: ["pray", "praying", "to pray", "prays"],
+                answer: 3,
+                category: "Simple Present Tense",
+                explanationEn: "The head of subject is singular 'The eldest', so verb takes '-s': 'prays'.",
+                explanationAm: "የአረፍተ ነገሩ ዋና ባለቤት 'The eldest' (ታላቁ) ነጠላ ስለሆነ ግሱ 'prays' ይሆናል።"
+            },
+            {
+                id: 21,
+                question: "A salesperson ________ products for a manufacturing company.",
+                options: ["sells", "sell", "selling", "sale"],
+                answer: 0,
+                category: "Simple Present Tense",
+                explanationEn: "Singular subject 'A salesperson' takes third-person singular verb 'sells'.",
+                explanationAm: "'A salesperson' ነጠላ ባለቤት ስለሆነ 'sells' የሚለውን ግስ ይወስዳል።"
+            },
+            {
+                id: 22,
+                question: "When a verb ends in '-sh', '-ch', or '-s', we ________ to form third-person singular.",
+                options: ["add -s", "add -es", "drop the last letter", "add -ing"],
+                answer: 1,
+                category: "Simple Present Tense",
+                explanationEn: "Rule: Verbs ending in -sh, -ch, -s, -x, -z take '-es' in third-person singular (e.g. wash -> washes).",
+                explanationAm: "ህግ፡ ግሶች በ -sh፣ -ch ወይም -s ሲያበቁ በነጠላ ምድብ 3 ላይ '-es' ይጨመራል።"
+            },
+            {
+                id: 23,
+                question: "Correct third-person singular spelling of the verb 'carry':",
+                options: ["carrys", "carryes", "carries", "carring"],
+                answer: 2,
+                category: "Simple Present Tense",
+                explanationEn: "'carry' ends in consonant + 'y', so drop 'y' and add '-ies' -> 'carries'.",
+                explanationAm: "'carry' በ consonant + 'y' ስለሚያበቃ 'y' ተወግዶ '-ies' ይጨመራል (carries)።"
+            },
+            {
+                id: 24,
+                question: "Mothers ________ delicious Ethiopian dishes such as doro wat for holidays.",
+                options: ["prepares", "preparing", "is prepare", "prepare"],
+                answer: 3,
+                category: "Simple Present Tense",
+                explanationEn: "Plural subject 'Mothers' takes base verb form 'prepare'.",
+                explanationAm: "'Mothers' (እናቶች) ብዙ ባለቤት ስለሆነ መደበኛውን ግስ 'prepare' ይወስዳል።"
+            },
+            {
+                id: 25,
+                question: "Bizen ________ speak English fluently yet.",
+                options: ["does not", "do not", "is not", "are not"],
+                answer: 0,
+                category: "Simple Present Tense",
+                explanationEn: "Singular subject 'Bizen' uses auxiliary 'does not' for negative simple present.",
+                explanationAm: "'Bizen' ነጠላ በመሆኑ በአሉታዊ አረፍተ ነገር 'does not' ይጠቀማል።"
+            },
+            {
+                id: 26,
+                question: "Most elderly drivers ________ drive fast on busy streets.",
+                options: ["doesn't", "don't", "isn't", "aren't"],
+                answer: 1,
+                category: "Simple Present Tense",
+                explanationEn: "Plural subject 'Most elderly drivers' takes negative auxiliary 'don't'.",
+                explanationAm: "'Most elderly drivers' ብዙ ስለሆኑ አሉታዊ ረዳት ግስ 'don't' ይወስዳሉ።"
+            },
+            {
+                id: 27,
+                question: "________ your English teacher give you homework on Fridays?",
+                options: ["Is", "Do", "Does", "Are"],
+                answer: 2,
+                category: "Simple Present Tense",
+                explanationEn: "Singular subject 'your English teacher' requires 'Does' for simple present question.",
+                explanationAm: "'your English teacher' ነጠላ ባለቤት ስለሆነ በጥያቄ ጊዜ 'Does' ይጀምራል።"
+            },
+            {
+                id: 28,
+                question: "________ the children play football on Sundays?",
+                options: ["Is", "Does", "Are", "Do"],
+                answer: 3,
+                category: "Simple Present Tense",
+                explanationEn: "Plural subject 'the children' requires auxiliary 'Do' in question form.",
+                explanationAm: "'the children' (ልጆቹ) ብዙ በመሆናቸው ጥያቄው በ 'Do' ይጀምራል።"
+            },
+            {
+                id: 29,
+                question: "Identify the correct negative question:",
+                options: ["Doesn't Elisa come to class regularly?", "Don't Elisa come to class regularly?", "Isn't Elisa come to class regularly?", "Aren't Elisa come to class regularly?"],
+                answer: 0,
+                category: "Simple Present Tense",
+                explanationEn: "'Elisa' is singular, so negative question starts with 'Doesn't'.",
+                explanationAm: "'Elisa' ነጠላ ስለሆነች አሉታዊ ጥያቄው በ 'Doesn't' ይጀምራል።"
+            },
+            {
+                id: 30,
+                question: "Complete the question: '________ you learn at Meskerem Primary School?'",
+                options: ["Does", "Do", "Is", "Are"],
+                answer: 1,
+                category: "Simple Present Tense",
+                explanationEn: "Second-person pronoun 'you' uses 'Do' in simple present questions.",
+                explanationAm: "'you' ለሚለው ተውላጠ ስም በጥያቄ ጊዜ 'Do' እንጠቀማለን።"
+            },
+            {
+                id: 31,
+                question: "Change to negative: 'We learn English five periods a week.'",
+                options: ["We aren't learn English...", "We doesn't learn English...", "We do not learn English...", "We not learn English..."],
+                answer: 2,
+                category: "Simple Present Tense",
+                explanationEn: "Subject 'We' takes 'do not' + base verb 'learn'.",
+                explanationAm: "'We' በሚለው ባለቤት አሉታዊ ለማድረግ 'do not learn' እንጠቀማለን።"
+            },
+            {
+                id: 32,
+                question: "Select the sentence with correct negative grammar:",
+                options: ["I amn't ready for the holiday.", "She don't like raw meat.", "They doesn't buy new clothes.", "Our principal does not tolerate cheating."],
+                answer: 3,
+                category: "Simple Present Tense",
+                explanationEn: "'Our principal' (singular) correctly pairs with 'does not tolerate'.",
+                explanationAm: "'Our principal' (ነጠላ) ከ 'does not tolerate' ጋር በትክክል ይሄዳል።"
+            },
+            {
+                id: 33,
+                question: "________ Barite and Kelil study together on Mondays?",
+                options: ["Do", "Does", "Is", "Are"],
+                answer: 0,
+                category: "Simple Present Tense",
+                explanationEn: "Compound subject 'Barite and Kelil' is plural, requiring 'Do'.",
+                explanationAm: "'Barite and Kelil' ሁለቱ አብረው ብዙ ስለሆኑ ጥያቄው በ 'Do' ይጀምራል።"
+            },
+            {
+                id: 34,
+                question: "________ it rain heavily in August in Addis Ababa?",
+                options: ["Do", "Does", "Are", "Is"],
+                answer: 1,
+                category: "Simple Present Tense",
+                explanationEn: "Third-person singular pronoun 'it' takes 'Does'.",
+                explanationAm: "'it' ለሚለው ነጠላ ተውላጠ ስም 'Does' በጥያቄ መጀመሪያ ይገባል።"
+            },
+            {
+                id: 35,
+                question: "Complete the negative structure: 'We ________ want to be late for school.'",
+                options: ["doesn't", "isn't", "don't", "aren't"],
+                answer: 2,
+                category: "Simple Present Tense",
+                explanationEn: "'We' takes 'don't' in simple present negative.",
+                explanationAm: "'We' ለሚለው ባለቤት አሉታዊ ለማድረግ 'don't' እንጠቀማለን።"
+            },
+            {
+                id: 36,
+                question: "Correct response to: 'Don't you eat raw meat?' (when you do not eat it)",
+                options: ["Yes, I don't eat.", "No, I eat.", "Yes, I eat not.", "No, I don't eat raw meat."],
+                answer: 3,
+                category: "Simple Present Tense",
+                explanationEn: "To agree with a negative statement/question when the answer is negative, say 'No, I don't...'",
+                explanationAm: "አሉታዊ ጥያቄን አሉታዊ በሆነ እውነታ ለመመለስ 'No, I don't eat...' ይባላል።"
+            },
+            {
+                id: 37,
+                question: "Amenu is ________ tall as Beka.",
+                options: ["as", "so", "than", "more"],
+                answer: 0,
+                category: "Degrees of Comparison",
+                explanationEn: "The positive degree equality structure is 'as + adjective + as'.",
+                explanationAm: "እኩልነትን ለማሳየት 'as + adjective + as' መዋቅር እንጠቀማለን።"
+            },
+            {
+                id: 38,
+                question: "Rewrite using positive degree: 'Hawasa is as hot as Bahir Dar' can also be written as 'Hawasa is ________ hot as Bahir Dar.'",
+                options: ["as much", "so", "too", "very"],
+                answer: 1,
+                category: "Degrees of Comparison",
+                explanationEn: "'so...as' can also express positive degree comparison.",
+                explanationAm: "'so...as' መዋቅርም አዎንታዊ ንጽጽርን ለመግለጽ ያገለግላል።"
+            },
+            {
+                id: 39,
+                question: "Gold is very heavy; silver is ________ heavy as gold.",
+                options: ["no", "so", "not as", "than"],
+                answer: 2,
+                category: "Degrees of Comparison",
+                explanationEn: "Inequality in positive degree is formed using 'not as + adjective + as'.",
+                explanationAm: "አለማኩልነትን በአዎንታዊ ንጽጽር ለመግለጽ 'not as + adjective + as' ይባላል።"
+            },
+            {
+                id: 40,
+                question: "When two people are equal in quality, we use the ________ degree.",
+                options: ["comparative", "superlative", "relative", "positive"],
+                answer: 3,
+                category: "Degrees of Comparison",
+                explanationEn: "Equal qualities are compared using the positive degree (as...as).",
+                explanationAm: "ሁለት ነገሮች ወይም ሰዎች እኩል ሲሆኑ የምንጠቀመው 'positive degree' ነው።"
+            },
+            {
+                id: 41,
+                question: "Complete: 'Nahom is as ________ as Yeron.'",
+                options: ["clever", "cleverer", "cleverest", "more clever"],
+                answer: 0,
+                category: "Degrees of Comparison",
+                explanationEn: "Between 'as...as', use the base form (positive degree) of adjective: 'clever'.",
+                explanationAm: "በ 'as...as' መካከል የመደበኛ ቅጽል መልክ 'clever' ይገባል።"
+            },
+            {
+                id: 42,
+                question: "Which sentence correctly shows inequality with positive degree?",
+                options: ["Chala is not tall than Bereket.", "Chala is not as tall as Bereket.", "Chala is not taller as Bereket.", "Chala is no tall as Bereket."],
+                answer: 1,
+                category: "Degrees of Comparison",
+                explanationEn: "Correct negative positive degree structure: 'subject + is not + as + adj + as'.",
+                explanationAm: "ትክክለኛው የአሉታዊ አዎንታዊ ንጽጽር አጻጻፍ 'is not as tall as' ነው።"
+            },
+            {
+                id: 43,
+                question: "Complete: 'This house is as ________ as that one.'",
+                options: ["wider", "widest", "wide", "more wide"],
+                answer: 2,
+                category: "Degrees of Comparison",
+                explanationEn: "Use base adjective 'wide' in positive comparison 'as...as'.",
+                explanationAm: "በ 'as...as' ንጽጽር የመሠረታዊ ቅጽል 'wide' ይገባል።"
+            },
+            {
+                id: 44,
+                question: "In the positive degree, we ________ add -er or -est suffixes.",
+                options: ["always", "sometimes", "usually", "do not"],
+                answer: 3,
+                category: "Degrees of Comparison",
+                explanationEn: "Positive degree uses the base adjective without -er or -est suffixes.",
+                explanationAm: "በ positive degree ወቅት -er ወይም -est ቅጥያዎች አይጨመሩም።"
+            },
+            {
+                id: 45,
+                question: "Complete: 'Grapefruit juice is not so ________ as lemonade.'",
+                options: ["sweet", "sweeter", "sweetest", "more sweet"],
+                answer: 0,
+                category: "Degrees of Comparison",
+                explanationEn: "After 'not so', use the base adjective 'sweet'.",
+                explanationAm: "ከ 'not so' በኋላ የመሠረታዊ ቅጽል 'sweet' ይገባል።"
+            },
+            {
+                id: 46,
+                question: "Complete: 'This old copy is not ________ bad ________ the new one.'",
+                options: ["so / than", "as / as", "as / than", "so / then"],
+                answer: 1,
+                category: "Degrees of Comparison",
+                explanationEn: "The standard positive comparison pair is 'as...as'.",
+                explanationAm: "መደበኛው የአዎንታዊ ንጽጽር ጥንድ 'as...as' ነው።"
+            },
+            {
+                id: 47,
+                question: "Identify the grammatically correct positive comparison:",
+                options: ["Rahel is as tall than her sister.", "Rahel is so tall than her sister.", "Rahel is as tall as her sister.", "Rahel is taller as her sister."],
+                answer: 2,
+                category: "Degrees of Comparison",
+                explanationEn: "'as tall as' is the grammatically correct positive degree format.",
+                explanationAm: "'as tall as' ትክክለኛው የ አዎንታዊ ንጽጽር ቅርጽ ነው።"
+            },
+            {
+                id: 48,
+                question: "Choose the correct negative positive structure: 'Today is ________ yesterday.'",
+                options: ["not windy as", "not so windy than", "no windy as", "not so windy as"],
+                answer: 3,
+                category: "Degrees of Comparison",
+                explanationEn: "Correct structure is 'not so + adjective + as'.",
+                explanationAm: "ትክክለኛው መዋቅር 'not so + adjective + as' ነው።"
+            },
+            {
+                id: 49,
+                question: "Abenezer is 1.4m tall and Jifare is 1.6m tall. Jifare is ________ than Abenezer.",
+                options: ["taller", "tallest", "as tall", "tall"],
+                answer: 0,
+                category: "Degrees of Comparison",
+                explanationEn: "Comparing two entities with difference uses comparative degree ending in '-er' + 'than': 'taller'.",
+                explanationAm: "ሁለት ሰዎችን በቁመት ለማወዳደር comparative degree (-er + than) 'taller' እንጠቀማለን።"
+            },
+            {
+                id: 50,
+                question: "Comparative form of the one-syllable adjective 'big':",
+                options: ["biger", "bigger", "biggest", "more big"],
+                answer: 1,
+                category: "Degrees of Comparison",
+                explanationEn: "For single vowel + single consonant 'big', double the final consonant: 'bigger'.",
+                explanationAm: "'big' የሚለው ቃል በ CVC ስለሚያበቃ የመጨረሻውን g አጥፈን '-er' እንጨምራለን (bigger)።"
+            },
+            {
+                id: 51,
+                question: "Mount Everest is the ________ mountain on Earth.",
+                options: ["high", "higher", "highest", "most high"],
+                answer: 2,
+                category: "Degrees of Comparison",
+                explanationEn: "Comparing one against all mountain peaks uses superlative degree: 'the highest'.",
+                explanationAm: "ከዓለም ተራሮች ሁሉ በላጭ ለማድረግ superlative degree 'highest' እንጠቀማለን።"
+            },
+            {
+                id: 52,
+                question: "The comparative degree of a short adjective is normally followed by the word ________.",
+                options: ["as", "that", "to", "than"],
+                answer: 3,
+                category: "Degrees of Comparison",
+                explanationEn: "Comparative adjectives are followed by 'than' (e.g., taller than).",
+                explanationAm: "ከ Comparative adjective በኋላ 'than' የሚለው ቃል ይከተላል።"
+            },
+            {
+                id: 53,
+                question: "If a short adjective ends in 'consonant + single vowel + consonant' (like 'fat'), we ________ the final consonant before adding -er/-est.",
+                options: ["double", "drop", "ignore", "change to i"],
+                answer: 0,
+                category: "Degrees of Comparison",
+                explanationEn: "Rule: CVC short adjectives double the last consonant (e.g. fat -> fatter -> fattest).",
+                explanationAm: "ህግ፡ በ CVC የሚያበቁ አጫጭር ቅጽሎች የመጨረሻውን ተነባቢ ፊደል እናጣፍፋለን።"
+            },
+            {
+                id: 54,
+                question: "The cheetah is the ________ animal in the world.",
+                options: ["fast", "fastest", "faster", "more fast"],
+                answer: 1,
+                category: "Degrees of Comparison",
+                explanationEn: "'the' indicates superlative degree for short adjective: 'fastest'.",
+                explanationAm: "ከ 'the' በኋላ የአጫጭር ቅጽሎች የበላይነት ደረጃ 'fastest' ይገባል።"
+            },
+            {
+                id: 55,
+                question: "If a one-syllable adjective ends in '-y' (like 'heavy'), we change '-y' to ________ before adding -est.",
+                options: ["-e", "-a", "-i", "-u"],
+                answer: 2,
+                category: "Degrees of Comparison",
+                explanationEn: "Adjectives ending in '-y' change '-y' to '-i' before adding '-est' (heaviest).",
+                explanationAm: "በ '-y' የሚያበቁ ቅጽሎች '-est' ከመጨመራቸው በፊት 'y' ወደ 'i' ይለወጣል።"
+            },
+            {
+                id: 56,
+                question: "Endenge is 1.65m, Foziya is 1.52m, and Bethy is 1.61m. Endenge is the ________ of all three girls.",
+                options: ["taller", "as tall", "so tall", "tallest"],
+                answer: 3,
+                category: "Degrees of Comparison",
+                explanationEn: "Comparing 3 girls (more than two) requires superlative degree 'tallest'.",
+                explanationAm: "ሶስት ሰዎችን ሲያወዳድር የበላይነትን ለመግለጽ 'tallest' ይባላል።"
+            },
+            {
+                id: 57,
+                question: "Summer is ________ than winter.",
+                options: ["hotter", "hottest", "hot", "hoter"],
+                answer: 0,
+                category: "Degrees of Comparison",
+                explanationEn: "'hot' doubles the 't' in comparative degree: 'hotter than'.",
+                explanationAm: "'hot' በ Comparative degree ጊዜ 't' ታጥፎ 'hotter than' ይሆናል።"
+            },
+            {
+                id: 58,
+                question: "My new table is ________ than the old one.",
+                options: ["smallest", "smaller", "small", "as small"],
+                answer: 1,
+                category: "Degrees of Comparison",
+                explanationEn: "Comparing two tables with 'than' uses comparative form 'smaller'.",
+                explanationAm: "ሁለት ጠረጴዛዎችን ከ 'than' ጋር ለማወዳደር 'smaller' እንጠቀማለን።"
+            },
+            {
+                id: 59,
+                question: "In the superlative degree, we normally use the article ________ before the adjective.",
+                options: ["a", "an", "the", "some"],
+                answer: 2,
+                category: "Degrees of Comparison",
+                explanationEn: "Superlative adjectives are always preceded by the definite article 'the'.",
+                explanationAm: "ከ Superlative adjective በፊት ሁልጊዜ 'the' የሚለው መካተት አለበት።"
+            },
+            {
+                id: 60,
+                question: "Tufa is 18 years old, Petros is 19, Belete is 21, Halima is 17. Halima is the ________ student.",
+                options: ["younger", "old", "oldest", "youngest"],
+                answer: 3,
+                category: "Degrees of Comparison",
+                explanationEn: "Halima has the lowest age (17) among all four students, making her 'the youngest'.",
+                explanationAm: "ሃሊማ ከአራቱም ተማሪዎች በዕድሜ ትንሿ (17 ዓመት) በመሆኗ 'the youngest' ትባላለች።"
+            }
+        ];
+
+        let studentName = "";
+        let studentId = "";
+        let currentQuestionIndex = 0;
+        let userAnswers = new Array(quizData.length).fill(null);
+        let flaggedQuestions = new Array(quizData.length).fill(false);
+        let ttsEnabled = true;
+        let ttsVoice = null;
+        let currentFilter = 'all';
+
+        function initTTSVoice() {
+            if ('speechSynthesis' in window) {
+                const loadVoices = () => {
+                    const voices = window.speechSynthesis.getVoices();
+                    // Prefer British Female voices
+                    const ukFemale = voices.find(v => (v.lang === 'en-GB' || v.lang.includes('en_GB')) && (v.name.includes('Female') || v.name.includes('Hazel') || v.name.includes('Victoria') || v.name.includes('Sonia') || v.name.includes('Google UK English Female')));
+                    const ukAny = voices.find(v => v.lang === 'en-GB' || v.lang.includes('en_GB') || v.name.includes('UK'));
+                    
+                    ttsVoice = ukFemale || ukAny || voices.find(v => v.lang.startsWith('en')) || null;
+                    
+                    const narratorStatusEl = document.getElementById('narratorStatus');
+                    if (ttsVoice) {
+                        narratorStatusEl.textContent = `Narrator: ${ttsVoice.name.substring(0, 22)}`;
+                    } else {
+                        narratorStatusEl.textContent = 'Standard English Voice';
+                    }
+                };
+
+                loadVoices();
+                if (speechSynthesis.onvoiceschanged !== undefined) {
+                    speechSynthesis.onvoiceschanged = loadVoices;
+                }
+            }
+        }
+
+        function speakText(text) {
+            if (!ttsEnabled || !('speechSynthesis' in window)) return;
+            window.speechSynthesis.cancel(); // Stop ongoing speech
+
+            const utterance = new SpeechSynthesisUtterance(text);
+            if (ttsVoice) utterance.voice = ttsVoice;
+            utterance.rate = 0.95; // Clear pace for Grade 5 learners
+            utterance.pitch = 1.05; // Friendly female pitch curve
+            window.speechSynthesis.speak(utterance);
+        }
+
+        function toggleAudioNarrator() {
+            ttsEnabled = !ttsEnabled;
+            const btnText = document.getElementById('ttsBtnText');
+            const icon = document.getElementById('ttsIcon');
+            
+            if (ttsEnabled) {
+                btnText.textContent = "Narrator On";
+                icon.className = "fa-solid fa-volume-high text-brand-600";
+                showToast("British Voice Narrator Activated", "success");
+                speakText("Voice narrator activated.");
+            } else {
+                btnText.textContent = "Narrator Off";
+                icon.className = "fa-solid fa-volume-xmark text-slate-400";
+                window.speechSynthesis.cancel();
+                showToast("Narrator Muted", "info");
+            }
+        }
+
+        function handleStartQuiz(e) {
+            e.preventDefault();
+            const nameInput = document.getElementById('studentName').value.trim();
+            const idInput = document.getElementById('studentId').value.trim();
+
+            if (!nameInput || !idInput) {
+                showToast("Please provide both Name and Student ID", "error");
+                return;
+            }
+
+            studentName = nameInput;
+            studentId = idInput;
+
+            document.getElementById('studentDisplayTag').textContent = `| Student: ${studentName} (${studentId})`;
+            document.getElementById('registrationView').classList.add('hidden');
+            document.getElementById('quizView').classList.remove('hidden');
+
+            renderQuestionGridModal();
+            loadQuestion(0);
+            showToast(`Welcome ${studentName}! Assessment Started.`, "success");
+
+            speakText(`Hello ${studentName}. Welcome to Grade 5 English Unit 1 assessment. Question 1.`);
+        }
+
+        function loadQuestion(index) {
+            if (index < 0 || index >= quizData.length) return;
+            currentQuestionIndex = index;
+            const item = quizData[index];
+
+            // Update Header & Badge
+            document.getElementById('questionTopicTag').textContent = item.category;
+            document.getElementById('questionNumberBadge').textContent = `#${item.id}`;
+            document.getElementById('questionText').textContent = item.question;
+            document.getElementById('questionProgressText').textContent = `Question ${index + 1} of ${quizData.length}`;
+            
+            // Progress Bar
+            const percent = Math.round(((index + 1) / quizData.length) * 100);
+            document.getElementById('completionPercentageText').textContent = `${percent}% Progress`;
+            document.getElementById('progressBar').style.width = `${percent}%`;
+
+            // Bookmark / Flag state
+            const flagBtn = document.getElementById('flagBtn');
+            flagBtn.className = flaggedQuestions[index] 
+                ? "text-amber-500 hover:text-amber-600 text-xl transition-colors"
+                : "text-slate-300 hover:text-amber-500 text-xl transition-colors";
+
+            // Render Options
+            const container = document.getElementById('optionsContainer');
+            container.innerHTML = '';
+
+            const selectedAnswer = userAnswers[index];
+            const hasAnswered = selectedAnswer !== null;
+
+            item.options.forEach((optText, optIdx) => {
+                const optLetter = String.fromCharCode(65 + optIdx); // A, B, C, D
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.onclick = () => selectOption(optIdx);
+                
+                let baseStyle = "w-full text-left p-4 rounded-2xl border transition-all flex items-start space-x-3 text-sm font-semibold shadow-2xs cursor-pointer ";
+                
+                if (!hasAnswered) {
+                    baseStyle += "bg-white border-slate-200 hover:border-brand-500 hover:bg-brand-50/50 text-slate-800";
+                } else {
+                    // Instant feedback styling
+                    if (optIdx === item.answer) {
+                        // Correct option always highlighted green
+                        baseStyle += "bg-emerald-50 border-emerald-500 text-emerald-900 shadow-xs";
+                    } else if (optIdx === selectedAnswer && selectedAnswer !== item.answer) {
+                        // User selected wrong answer highlighted red
+                        baseStyle += "bg-red-50 border-red-500 text-red-900 shadow-xs";
+                    } else {
+                        baseStyle += "bg-slate-50 border-slate-200 text-slate-400 opacity-70";
+                    }
+                }
+
+                btn.className = baseStyle;
+
+                // Option badge (A, B, C, D)
+                let badgeStyle = "w-7 h-7 rounded-xl flex items-center justify-center font-bold text-xs shrink-0 transition-colors ";
+                if (!hasAnswered) {
+                    badgeStyle += "bg-slate-100 text-slate-600";
+                } else if (optIdx === item.answer) {
+                    badgeStyle += "bg-emerald-600 text-white";
+                } else if (optIdx === selectedAnswer) {
+                    badgeStyle += "bg-red-600 text-white";
+                } else {
+                    badgeStyle += "bg-slate-200 text-slate-400";
+                }
+
+                btn.innerHTML = `
+                    <span class="${badgeStyle}">${optLetter}</span>
+                    <span class="mt-0.5 flex-grow">${optText}</span>
+                    ${hasAnswered && optIdx === item.answer ? '<i class="fa-solid fa-circle-check text-emerald-600 text-lg mt-0.5 ml-auto"></i>' : ''}
+                    ${hasAnswered && optIdx === selectedAnswer && selectedAnswer !== item.answer ? '<i class="fa-solid fa-circle-xmark text-red-600 text-lg mt-0.5 ml-auto"></i>' : ''}
+                `;
+
+                container.appendChild(btn);
+            });
+
+            // Explanation Display
+            const expContainer = document.getElementById('explanationContainer');
+            if (hasAnswered) {
+                document.getElementById('explanationEnText').textContent = item.explanationEn;
+                document.getElementById('explanationAmText').textContent = item.explanationAm;
+                expContainer.classList.remove('hidden');
+            } else {
+                expContainer.classList.add('hidden');
+            }
+
+            // Update Navigation Buttons
+            document.getElementById('prevBtn').disabled = (index === 0);
+            
+            const nextBtn = document.getElementById('nextBtn');
+            const submitBtn = document.getElementById('submitQuizBtn');
+            const skipBtn = document.getElementById('skipBtn');
+
+            if (index === quizData.length - 1) {
+                nextBtn.classList.add('hidden');
+                submitBtn.classList.remove('hidden');
+            } else {
+                nextBtn.classList.remove('hidden');
+                submitBtn.classList.add('hidden');
+            }
+
+            // Auto-read question using TTS if user moves forward
+            if (ttsEnabled) {
+                readCurrentQuestionTTS();
+            }
+        }
+
+        function selectOption(optionIndex) {
+            // Store answer
+            userAnswers[currentQuestionIndex] = optionIndex;
+            const item = quizData[currentQuestionIndex];
+
+            // Re-render current question to trigger immediate feedback styling
+            loadQuestion(currentQuestionIndex);
+            updateGridButton(currentQuestionIndex);
+
+            // Audio feedback via TTS
+            if (ttsEnabled) {
+                if (optionIndex === item.answer) {
+                    speakText("Correct answer! " + item.explanationEn);
+                } else {
+                    speakText(`Incorrect. The correct answer is option ${String.fromCharCode(65 + item.answer)}. ${item.explanationEn}`);
+                }
+            }
+        }
+
+        function readCurrentQuestionTTS() {
+            const item = quizData[currentQuestionIndex];
+            const optionsString = item.options.map((opt, i) => `Option ${String.fromCharCode(65 + i)}: ${opt}`).join('. ');
+            const fullUtterance = `Question ${item.id}. ${item.question}. ${optionsString}`;
+            speakText(fullUtterance);
+        }
+
+        function navigateQuestion(direction) {
+            const newIndex = currentQuestionIndex + direction;
+            if (newIndex >= 0 && newIndex < quizData.length) {
+                loadQuestion(newIndex);
+            }
+        }
+
+        function toggleFlagCurrentQuestion() {
+            flaggedQuestions[currentQuestionIndex] = !flaggedQuestions[currentQuestionIndex];
+            const flagBtn = document.getElementById('flagBtn');
+            flagBtn.className = flaggedQuestions[currentQuestionIndex] 
+                ? "text-amber-500 hover:text-amber-600 text-xl transition-colors"
+                : "text-slate-300 hover:text-amber-500 text-xl transition-colors";
+            
+            updateGridButton(currentQuestionIndex);
+            showToast(flaggedQuestions[currentQuestionIndex] ? "Question bookmarked" : "Bookmark removed", "info");
+        }
+
+        function renderQuestionGridModal() {
+            const gridContainer = document.getElementById('questionGridButtons');
+            gridContainer.innerHTML = '';
+
+            quizData.forEach((item, idx) => {
+                const btn = document.createElement('button');
+                btn.id = `gridBtn-${idx}`;
+                btn.type = 'button';
+                btn.onclick = () => {
+                    loadQuestion(idx);
+                    toggleGridModal();
+                };
+                btn.className = getGridBtnClass(idx);
+                btn.textContent = idx + 1;
+                gridContainer.appendChild(btn);
+            });
+        }
+
+        function updateGridButton(idx) {
+            const btn = document.getElementById(`gridBtn-${idx}`);
+            if (btn) {
+                btn.className = getGridBtnClass(idx);
+            }
+        }
+
+        function getGridBtnClass(idx) {
+            let base = "w-9 h-9 text-xs font-bold rounded-xl transition-all flex items-center justify-center border ";
+            if (userAnswers[idx] !== null) {
+                base += "bg-brand-500 text-white border-brand-600 shadow-2xs";
+            } else if (flaggedQuestions[idx]) {
+                base += "bg-amber-400 text-slate-900 border-amber-500";
+            } else {
+                base += "bg-slate-100 text-slate-700 border-slate-200 hover:bg-slate-200";
+            }
+            if (idx === currentQuestionIndex) {
+                base += " ring-2 ring-slate-900 ring-offset-1";
+            }
+            return base;
+        }
+
+        function toggleGridModal() {
+            const modal = document.getElementById('gridModal');
+            modal.classList.toggle('hidden');
+        }
+
+        function confirmSubmitQuiz() {
+            const unansweredCount = userAnswers.filter(a => a === null).length;
+            if (unansweredCount > 0) {
+                if (!confirm(`You still have ${unansweredCount} unanswered questions. Are you sure you want to submit?`)) {
+                    return;
+                }
+            }
+            calculateAndShowResults();
+        }
+
+        function calculateAndShowResults() {
+            let totalCorrect = 0;
+            let topic1Correct = 0; // Q1-12
+            let topic2Correct = 0; // Q13-36
+            let topic3Correct = 0; // Q37-60
+
+            quizData.forEach((item, idx) => {
+                const isCorrect = userAnswers[idx] === item.answer;
+                if (isCorrect) {
+                    totalCorrect++;
+                    if (idx < 12) topic1Correct++;
+                    else if (idx < 36) topic2Correct++;
+                    else topic3Correct++;
+                }
+            });
+
+            const percentage = Math.round((totalCorrect / quizData.length) * 100);
+
+            // Populate Results UI
+            document.getElementById('resultStudentName').textContent = studentName;
+            document.getElementById('resultStudentId').textContent = `Student ID: ${studentId}`;
+            document.getElementById('finalScoreText').textContent = `${totalCorrect} / ${quizData.length}`;
+            document.getElementById('finalPercentageText').textContent = `${percentage}%`;
+
+            document.getElementById('topic1Score').textContent = `${topic1Correct} / 12 Correct`;
+            document.getElementById('topic2Score').textContent = `${topic2Correct} / 24 Correct`;
+            document.getElementById('topic3Score').textContent = `${topic3Correct} / 24 Correct`;
+
+            // Render Full Review Cards
+            renderReviewList();
+
+            // Switch View
+            document.getElementById('quizView').classList.add('hidden');
+            document.getElementById('resultsView').classList.remove('hidden');
+
+            speakText(`Assessment complete, ${studentName}. You scored ${totalCorrect} out of 60, which is ${percentage} percent.`);
+            showToast("Quiz submitted successfully!", "success");
+        }
+
+        function renderReviewList() {
+            const container = document.getElementById('reviewListContainer');
+            container.innerHTML = '';
+
+            quizData.forEach((item, idx) => {
+                const userChoice = userAnswers[idx];
+                const isCorrect = userChoice === item.answer;
+                const isSkipped = userChoice === null;
+
+                if (currentFilter === 'correct' && !isCorrect) return;
+                if (currentFilter === 'incorrect' && (isCorrect || isSkipped)) return;
+
+                const card = document.createElement('div');
+                card.className = `p-4 sm:p-5 rounded-2xl border ${isCorrect ? 'bg-emerald-50/40 border-emerald-200' : 'bg-red-50/40 border-red-200'} space-y-3`;
+
+                const userText = isSkipped ? 'Skipped' : `${String.fromCharCode(65 + userChoice)}: ${item.options[userChoice]}`;
+                const correctText = `${String.fromCharCode(65 + item.answer)}: ${item.options[item.answer]}`;
+
+                card.innerHTML = `
+                    <div class="flex items-start justify-between gap-2">
+                        <span class="text-xs font-bold ${isCorrect ? 'text-emerald-700 bg-emerald-100' : 'text-red-700 bg-red-100'} px-2.5 py-1 rounded-lg">
+                            Question #${item.id} — ${item.category}
+                        </span>
+                        <span class="text-xs font-extrabold ${isCorrect ? 'text-emerald-600' : 'text-red-600'}">
+                            ${isCorrect ? '<i class="fa-solid fa-circle-check mr-1"></i> Correct' : '<i class="fa-solid fa-circle-xmark mr-1"></i> Incorrect'}
+                        </span>
+                    </div>
+
+                    <h4 class="font-bold text-slate-900 text-sm sm:text-base">${item.question}</h4>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs font-medium">
+                        <div class="bg-white p-2.5 rounded-xl border border-slate-200">
+                            <span class="text-slate-500 block text-[10px] uppercase font-bold">Your Response:</span>
+                            <span class="${isCorrect ? 'text-emerald-700 font-bold' : 'text-red-600 font-bold'}">${userText}</span>
+                        </div>
+                        <div class="bg-white p-2.5 rounded-xl border border-slate-200">
+                            <span class="text-slate-500 block text-[10px] uppercase font-bold">Correct Key:</span>
+                            <span class="text-emerald-700 font-bold">${correctText}</span>
+                        </div>
+                    </div>
+
+                    <!-- Explanations -->
+                    <div class="text-xs space-y-2 pt-1">
+                        <div class="text-slate-700"><span class="font-bold text-slate-900">🇬🇧 English:</span> ${item.explanationEn}</div>
+                        <div class="text-slate-800 font-ethiopic"><span class="font-bold text-slate-900 font-sans">🇪🇹 አማርኛ:</span> ${item.explanationAm}</div>
+                    </div>
+                `;
+
+                container.appendChild(card);
+            });
+        }
+
+        function filterReview(type) {
+            currentFilter = type;
+            document.querySelectorAll('.review-filter-btn').forEach(btn => {
+                if (btn.getAttribute('data-filter') === type) {
+                    btn.className = "review-filter-btn px-3 py-1 rounded-lg bg-white text-slate-800 shadow-xs font-bold";
+                } else {
+                    btn.className = "review-filter-btn px-3 py-1 rounded-lg text-slate-600 hover:text-slate-900";
+                }
+            });
+            renderReviewList();
+        }
+
+        function sendScoreEmail() {
+            const targetEmail = "mesayferedegn2@gmail.com";
+            let totalCorrect = 0;
+            quizData.forEach((item, idx) => {
+                if (userAnswers[idx] === item.answer) totalCorrect++;
+            });
+            const percentage = Math.round((totalCorrect / quizData.length) * 100);
+
+            const subject = encodeURIComponent(`Grade 5 English Unit 1 Quiz Result - ${studentName} (${studentId})`);
+            
+            const bodyText = `Respected Teacher,
+
+Here is the official quiz submission for Grade 5 English Unit 1 (Holidays Grammar):
+
+--------------------------------------------------
+STUDENT DETAILS:
+Name: ${studentName}
+Student ID: ${studentId}
+Date: ${new Date().toLocaleDateString()}
+
+SCORES & PERFORMANCE:
+Total Score: ${totalCorrect} / ${quizData.length}
+Accuracy: ${percentage}%
+Status: ${percentage >= 50 ? 'Passed' : 'Needs Review'}
+
+TOPIC BREAKDOWN:
+1. Contracted Forms (Q1-12): ${userAnswers.slice(0, 12).filter((a, i) => a === quizData[i].answer).length} / 12
+2. Simple Present Tense (Q13-36): ${userAnswers.slice(12, 36).filter((a, i) => a === quizData[i+12].answer).length} / 24
+3. Degrees of Comparison (Q37-60): ${userAnswers.slice(36, 60).filter((a, i) => a === quizData[i+36].answer).length} / 24
+--------------------------------------------------
+
+Sent automatically via Grade 5 Interactive Quiz Web Application.`;
+
+            const mailtoUrl = `mailto:${targetEmail}?subject=${subject}&body=${encodeURIComponent(bodyText)}`;
+            window.location.href = mailtoUrl;
+
+            showToast("Opening email client to send results...", "info");
+        }
+
+        function copyResultsToClipboard() {
+            let totalCorrect = 0;
+            quizData.forEach((item, idx) => {
+                if (userAnswers[idx] === item.answer) totalCorrect++;
+            });
+            const percentage = Math.round((totalCorrect / quizData.length) * 100);
+
+            const text = `GRADE 5 ENGLISH UNIT 1 ASSESSMENT RESULTS
+Student Name: ${studentName}
+Student ID: ${studentId}
+Score: ${totalCorrect}/60 (${percentage}%)
+Teacher Email: mesayferedegn2@gmail.com`;
+
+            // Fallback for document copy
+            const dummy = document.createElement("textarea");
+            document.body.appendChild(dummy);
+            dummy.value = text;
+            dummy.select();
+            document.execCommand("copy");
+            document.body.removeChild(dummy);
+
+            showToast("Summary copied to clipboard!", "success");
+        }
+
+        function restartQuiz() {
+            if (confirm("Are you sure you want to retake the quiz? All current responses will be reset.")) {
+                userAnswers.fill(null);
+                flaggedQuestions.fill(false);
+                document.getElementById('resultsView').classList.add('hidden');
+                document.getElementById('registrationView').classList.remove('hidden');
+                document.getElementById('startForm').reset();
+            }
+        }
+
+        function showToast(message, type = "info") {
+            const toastBox = document.getElementById('toastBox');
+            const toastMessage = document.getElementById('toastMessage');
+            const toastIcon = document.getElementById('toastIcon');
+
+            toastMessage.textContent = message;
+
+            if (type === "success") {
+                toastIcon.className = "fa-solid fa-circle-check text-emerald-400";
+            } else if (type === "error") {
+                toastIcon.className = "fa-solid fa-circle-xmark text-red-400";
+            } else {
+                toastIcon.className = "fa-solid fa-circle-info text-sky-400";
+            }
+
+            toastBox.classList.remove('translate-y-20', 'opacity-0');
+            toastBox.classList.add('translate-y-0', 'opacity-100');
+
+            setTimeout(() => {
+                toastBox.classList.remove('translate-y-0', 'opacity-100');
+                toastBox.classList.add('translate-y-20', 'opacity-0');
+            }, 3000);
+        }
+
+        // Initialize voice synthesizer on page load
+        window.onload = function() {
+            initTTSVoice();
+        };
+    </script>
+</body>
+</html>
